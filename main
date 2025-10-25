@@ -1,0 +1,64 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double jarak(double pusat_x, double pusat_y, double titik_x, double titik_y)
+{
+    return sqrt(pow(pusat_x - titik_x, 2) + pow(pusat_y - titik_y, 2));
+}
+
+double jari_jari(double x1, double y1, double x2, double y2)
+{
+    return jarak(x1, y1, x2, y2);
+}
+
+double keliling(double r)
+{
+    double pi = 3.1416;
+    return 2 * pi * r;
+}
+
+double luas(double r)
+{
+    double pi = 3.1416;
+    return pi * r * r;
+}
+
+int main()
+{
+    double x1, x2, y1, y2;
+    bool kondisi = true;
+    char lanjut;
+
+    while (kondisi)
+    {
+        cout << "Masukkan x(1) : ";
+        cin >> x1;
+        cout << "Masukkan y(1) : ";
+        cin >> y1;
+        cout << "Masukkan x(2) : ";
+        cin >> x2;
+        cout << "Masukkan y(2) : ";
+        cin >> y2;
+
+        double jarak_ = jarak(x1, y1, x2, y2);
+        double jari_jari_ = jari_jari(x1, y1, x2, y2);
+        double keliling_ = keliling(jari_jari_);
+        double luas_ = luas(jari_jari_);
+
+        cout << "Jarak       :   " << jarak_ << endl;
+        cout << "Jari-jari    :   " << jari_jari_ << endl;
+        cout << "Keliling     :   " << keliling_ << endl;
+        cout << "Luas         :   " << luas_ << endl;
+
+        cout << "apakah lanjut? (y/n) ";
+        cin >> lanjut;
+
+        if (lanjut == 'n' or lanjut == 'N')
+        {
+            kondisi = false;
+        }
+    }
+
+    return 0;
+}
